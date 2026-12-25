@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+**/vendor/dist/*.mjs -text linguist-generated=true
+**/vendor/THIRD_PARTY_NOTICES.txt -text
+**/skills/*/references/*.md -text

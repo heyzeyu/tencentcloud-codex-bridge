@@ -1,0 +1,13 @@
+node_modules/
+*.tgz
+*.zip
+.DS_Store
+.env
+.env.*
+__pycache__/
+*.credential
+*.configure
+.tccli/
+*.pem
+*.key
+.venv/

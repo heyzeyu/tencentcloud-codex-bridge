@@ -1,0 +1,4 @@
+interface:
+  display_name: "腾讯云工作台"
+  short_description: "检查腾讯云 CLI 登录状态、跨地域盘点云资源、统计 CLS 日志并预览 CVM 改名"
+  default_prompt: "用 $tencentcloud-workbench 核对当前账号，按地域汇总广州和上海的 CVM 与云数据库数量。"

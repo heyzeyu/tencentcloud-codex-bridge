@@ -1,0 +1,50 @@
+{
+  "name": "tencentcloud-codex-bridge",
+  "version": "0.1.1",
+  "description": "复用官方 TCCLI 和云 API Skill，检索腾讯云接口、按地域盘点资源、统计 CLS 日志，并预览和核对单台 CVM 改名。",
+  "author": {
+    "name": "WZY"
+  },
+  "homepage": "https://github.com/heyzeyu/tencentcloud-codex-bridge",
+  "repository": "https://github.com/heyzeyu/tencentcloud-codex-bridge",
+  "license": "MIT",
+  "keywords": [
+    "腾讯云",
+    "Tencent Cloud",
+    "tccli",
+    "tcapi",
+    "CVM",
+    "COS",
+    "CLS",
+    "CDB",
+    "Redis",
+    "TKE",
+    "VPC",
+    "CLB",
+    "Lighthouse",
+    "MCP"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "腾讯云工作台",
+    "shortDescription": "用腾讯云官方 CLI 查资源、看接口示例、统计日志，变更可预览。",
+    "longDescription": "WZY 的非官方腾讯云插件，复用本机 tccli 和官方云 API Skill。支持浏览器授权、多账号选择、本机接口检索和官方文档查询，可跨地域统计云资源、汇总 CLS 匹配数，并在确认后修改单台云服务器名称。",
+    "developerName": "WZY",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "brandColor": "#006EFF",
+    "logo": "./assets/cloud.png",
+    "composerIcon": "./assets/cloud.png",
+    "defaultPrompt": [
+      "检查腾讯云 CLI 版本和登录状态，只显示脱敏身份及可用地域。",
+      "对比广州和上海的 CVM、MySQL 和 Redis 实例数量。",
+      "查一下 CLS 的 SearchLog 接口参数和最近 15 分钟统计错误数的写法。",
+      "帮我预览一台腾讯云 CVM 的改名操作，先不要执行。"
+    ]
+  }
+}

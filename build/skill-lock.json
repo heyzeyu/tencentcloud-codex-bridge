@@ -1,0 +1,13 @@
+{
+  "slug": "tencentcloud-api-skill",
+  "publisher": "tencent-adm",
+  "version": "1.0.3",
+  "license": "MIT-0",
+  "files": {
+    "SKILL.md": "687e52d3cdbd6291427240c516b84dd23c575522082a8d90e802b5c231f43208",
+    "references/auth.md": "84bf8ace863a37d0448d4456ca592ce95e7d286153630a8d95d9edefd7dba896",
+    "references/install.md": "5ab4366385e46baa0751a27bdd4cfe90207b9d800dcbf487499df6ce32d76822",
+    "references/refs.md": "8549dae8ac8735b425663304a8a7fd3487774cb02eeeff17e4973299219fc203",
+    "skill-card.md": "644fe4a5e90a1b6930f490a5d523ba0af133b8456b49251457cf7d2942a20dfc"
+  }
+}

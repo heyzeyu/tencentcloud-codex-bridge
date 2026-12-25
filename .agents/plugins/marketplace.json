@@ -1,0 +1,20 @@
+{
+  "name": "tencentcloud-workbench-local",
+  "interface": {
+    "displayName": "腾讯云工作台"
+  },
+  "plugins": [
+    {
+      "name": "tencentcloud-codex-bridge",
+      "source": {
+        "source": "local",
+        "path": "./plugins/tencentcloud-codex-bridge"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
