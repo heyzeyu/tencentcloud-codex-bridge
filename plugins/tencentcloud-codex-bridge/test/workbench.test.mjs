@@ -9,7 +9,7 @@ const preview='preview_tencentcloud_cvm_rename', confirm='confirm_tencentcloud_c
 const id='ins-a1234567', region='ap-shanghai';
 const change={profile:'test',region,instanceId:id,newName:'计算节点-1'};
 const account={AccountId:'123456789012',UserId:'not-for-display',Type:'User'};
-const local=async profile=>({profile,configured:true,version:'3.1.226.1'});
+const local=async profile=>({profile,configured:true,version:'3.1.231.1'});
 const nop=async()=>{};
 async function result(response) {
   const obj=await response;

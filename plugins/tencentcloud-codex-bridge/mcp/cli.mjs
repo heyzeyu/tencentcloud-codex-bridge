@@ -5,7 +5,7 @@ import { delimiter, isAbsolute, join } from 'node:path';
 import { promisify } from 'node:util';
 
 const exec = promisify(execFile);
-export const pinned = '3.1.226.1';
+export const pinned = '3.1.231.1';
 export const profilePattern = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$/;
 export const defaultProfile = () => process.env.TCCLI_PROFILE || 'default';
 const home = homedir();
