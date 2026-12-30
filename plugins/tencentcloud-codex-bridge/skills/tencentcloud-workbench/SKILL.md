@@ -14,8 +14,8 @@ description: 在 Codex 中检查腾讯云 CLI 与登录状态，跨地域盘点 
 
 ## 汇总和变更
 
-- `summarize_tencentcloud_resources` 用 `regions` 和 `services` 选择最多 8 个组合。支持 `cvm`、`lighthouse`、`cdb`、`redis`、`tke`、`clb`、`vpc` 和 `cls`。只统计接口可见的资源，CLS 统计日志主题。按服务分别报告总数，缺失和失败项标为未知，避免用分页长度替代总数。
-- `count_tencentcloud_cls_logs` 需要地域、主题 UUID、含时区的 `start` 和 `end`。统计区间含开始、不含结束，单次最长 24 小时。`filter` 支持 `*` 或 `level:ERROR` 等简单匹配。说明查询时区、范围、过滤条件和采样情况。若未报告采样率，说明已请求不采样。要查原文或任意分析语句时按用户明确范围使用专用 CLS 工具或官方 CLI，先缩小时间窗，按需脱敏。
+- `summarize_tencentcloud_resources` 用 `regions` 和 `services` 选择最多 8 个组合。支持 `cvm`、`lighthouse`、`cdb`、`redis`、`tke`、`clb`、`vpc` 和 `cls`。只统计接口可见的资源，CLS 统计日志主题，注意用总数而非单页长度。
+- `count_tencentcloud_cls_logs` 需要地域、主题 UUID、含时区的 `start` 和 `end`。统计区间含开始、不含结束，单次最长 24 小时。`filter` 支持 `*` 或 `level:ERROR` 等简单匹配。要查日志原文或复杂分析语句时，按需调用专用 CLS 工具或官方 CLI。
 - 只修改单台 CVM 的显示名称时，用 `preview_tencentcloud_cvm_rename` 核对脱敏账号、地域、实例 ID 与新旧名称。用户确认该预览后，才可在同一会话传 `previewId` 和 `confirmed=true` 调用 `confirm_tencentcloud_cvm_rename`。五分钟内有效且只能提交一次。身份或原名称变化时重新预览。`unchanged` 无须提交。`verified` 表示已收到回执且回读一致。`target_observed` 仅表示当前名称匹配。`read_back_mismatch`、`read_back_required` 或超时先只读核对，禁止自动重发。
 - 其他变更由官方 CLI 处理，执行前核实对象、影响、费用与恢复方式，取得用户对具体操作的授权。预览、排查或查询请求只做读取。权限不足时准确报告，勿换账号绕过。
 
