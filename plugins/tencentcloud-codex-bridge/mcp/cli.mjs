@@ -20,8 +20,8 @@ export function safeMessage(error) {
 
 // Do not use shell resolution, relative PATH entries or a tool-supplied executable.
 export function findCli() {
-  const dirs = [...(process.env.PATH || '').split(delimiter), join(home,'.local','bin'),
-    '/opt/homebrew/bin','/usr/local/bin',join(managed,binDir)];
+  const dirs = [join(managed,binDir), ...(process.env.PATH || '').split(delimiter), join(home,'.local','bin'),
+    '/opt/homebrew/bin','/usr/local/bin'];
   for (const dir of new Set(dirs.filter(isAbsolute))) {
     const file = join(dir, process.platform === 'win32' ? 'tccli.exe' : 'tccli');
     try {
@@ -43,14 +43,16 @@ export function hasProfile(profile) {
   catch { return false; }
 }
 
-function classify(text) {
+export function classify(text) {
+  if (/FailedOperation\.RefreshTokenError|failed to refresh credential/i.test(text)) return 'FailedOperation.RefreshTokenError';
+  if (/AuthFailure\.TokenFailure|credential expired/i.test(text)) return 'AuthFailure.TokenFailure';
   for (const prefix of ['AuthFailure.UnauthorizedOperation','UnauthorizedOperation','AuthFailure',
     'InvalidCredential','InvalidParameter','InvalidRegion','ResourceNotFound','ResourceUnavailable',
     'RequestLimitExceeded','LimitExceeded','FailedOperation','InternalError','UnsupportedOperation']) {
     if (text.includes(prefix)) return prefix;
   }
   if (/PermissionError.*tccli[.]log/.test(text)) return 'LogDirectoryNotWritable';
-  if (/secretId is invalid|credential expired|failed to refresh credential/i.test(text)) return 'LoginRequired';
+  if (/secretId is invalid/i.test(text)) return 'LoginRequired';
   if (/timeout|timed out/i.test(text)) return 'Timeout';
   return 'UnverifiedResponse';
 }
@@ -86,8 +88,8 @@ export async function status(profile = defaultProfile()) {
     finally { rmSync(temp,{recursive:true,force:true}); }
   }
   if (file && !/^\d+(\.\d+){2,4}$/.test(version)) fail('Unrecognized tccli version.');
-  return { profile, configured, version, testedVersion:pinned, matchesTested:version===pinned,
-    ...(file ? {} : {setup:'node scripts/setup.mjs --install'}),
+  return { profile, configured, version, cliSource:file && file.startsWith(join(managed,binDir)) ? 'managed' : file ? 'system' : null, testedVersion:pinned, matchesTested:version===pinned,
+    ...(version===pinned ? {} : {setup:'node scripts/setup.mjs --install'}),
     ...(configured ? {} : {login:'tccli auth login --profile '+profile}) };
 }
 

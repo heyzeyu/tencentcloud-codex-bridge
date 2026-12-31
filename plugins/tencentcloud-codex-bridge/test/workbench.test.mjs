@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createWorkbench, catalog } from '../mcp/workbench.mjs';
 import { reference } from '../mcp/discovery.mjs';
-import { SafeError } from '../mcp/cli.mjs';
+import { SafeError, classify } from '../mcp/cli.mjs';
 
 const verify='check_tencentcloud', inventory='summarize_tencentcloud_resources', logs='count_tencentcloud_cls_logs';
 const preview='preview_tencentcloud_cvm_rename', confirm='confirm_tencentcloud_cvm_rename';
@@ -183,4 +183,25 @@ test('uncertain writes require reconciliation and never replay',async()=>{
     await rejected(run(confirm,token));
     assert.equal(state.writes,1);
   }
+});
+
+test('a refresh failure pauses just this profile until identity is verified',async()=>{
+  assert.equal(classify('AuthFailure.TokenFailure FailedOperation.RefreshTokenError'),'FailedOperation.RefreshTokenError');
+  assert.equal(classify('AuthFailure.UnauthorizedOperation'),'AuthFailure.UnauthorizedOperation');
+  const calls=[];
+  const run=createWorkbench({local,pause:nop,api:async(ctx,s,a)=>{
+    calls.push(ctx.profile);
+    if(calls.length===1) throw new SafeError('TCCLI FailedOperation.RefreshTokenError');
+    if(s==='sts') return account;
+    return a==='DescribeRegions' ? {RegionSet:[]} : {TotalCount:4};
+  }});
+  const request={regions:[region],services:['cvm','cdb'],profile:'test'};
+  const data=await result(run(inventory,request));
+  assert.match(JSON.stringify(data),/RefreshTokenError.*login --profile test/);
+  assert.deepEqual(calls,['test']);
+  await result(run(inventory,{...request,profile:'second'}));
+  assert.equal(calls.length,3);
+  await result(run(verify,{verify:true,profile:'test'}));
+  await result(run(inventory,request));
+  assert.equal(calls.length,7);
 });

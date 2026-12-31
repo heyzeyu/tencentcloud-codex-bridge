@@ -37,7 +37,29 @@ async function instance(api,ctx,id) {
   return r.InstanceSet[0].InstanceName;
 }
 
-export function workflows({api=request,local=status,now=Date.now,pause=delay}={}) {
+export function workflows({api:invoke=request,local=status,now=Date.now,pause=delay}={}) {
+  // A failed refresh affects this profile across regions. Explicit identity
+  // verification remains available immediately after the user signs in again.
+  const loginFailures = new Map();
+  async function api(ctx,service,action,...args) {
+    const { profile }=ctx;
+    const checking=service==='sts' && action==='GetCallerIdentity';
+    const blocked=loginFailures.get(profile);
+    if (blocked && blocked.until>now() && !checking) fail(blocked.reason);
+    if (blocked && blocked.until<=now()) loginFailures.delete(profile);
+    try {
+      const result=await invoke(ctx,service,action,...args);
+      if (checking) loginFailures.delete(profile);
+      return result;
+    } catch (error) {
+      const message=safeMessage(error);
+      if (!/^TCCLI (FailedOperation\.RefreshTokenError|AuthFailure\.TokenFailure|LoginRequired)$/.test(message)) throw error;
+      const reason=message+'. LoginRequired. Run tccli auth login --profile '+profile+
+        ', then check_tencentcloud with verify=true for that profile. Resource permissions remain unverified.';
+      loginFailures.set(profile,{until:now()+60000,reason});
+      fail(reason);
+    }
+  }
   const pending = new Map();
   function expire() {
     for (const [key,v] of pending) if (v.expires<=now()) pending.delete(key);
@@ -64,7 +86,7 @@ export function workflows({api=request,local=status,now=Date.now,pause=delay}={}
       const rows=[];
       for (const region of regions) {
         for (const service of services) {
-          if (rows.length) await pause(160);
+          if (rows.length && !(loginFailures.get(profile)?.until > now())) await pause(160);
           const row={region,service};
           try {
             const data=await api({profile,region}, service,products[service],{Limit:1},countFilter);
