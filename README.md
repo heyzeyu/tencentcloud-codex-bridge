@@ -2,6 +2,10 @@
 
 在 Codex 中使用腾讯云官方 [TCCLI](https://cloud.tencent.com/document/product/440/34011) 和 [云 API Skill](https://cloud.tencent.com/document/product/1278/131433)。WZY 维护的非官方插件。常规 API 直接用 `tccli`。七个 MCP 工具处理接口发现、文档检索、登录检查、批量汇总和单台 CVM 的改名确认。
 
+## 0.1.5
+
+安装脚本升级到 TCCLI 3.1.233.1。使用新版 CLI 解析器与模拟响应验证八类资源汇总、CLS 统计和 CVM 改名流程。
+
 ## 0.1.4
 
 精简 `tcapi` 与工作台技能中的输出限制与冗余提示词。
@@ -25,7 +29,7 @@ codex plugin add tencentcloud-codex-bridge@tencentcloud-workbench-local
 
 通过 WZY Codex Marketplace 安装时，使用 `codex plugin add tencentcloud-codex-bridge@wzy-codex-marketplace`。
 
-新开对话，告诉 Codex “检查腾讯云 CLI 版本和登录状态”。已有 `tccli` 和具名配置可以直接使用。若本机缺少 CLI，在安装目录下执行 `node scripts/setup.mjs --install`。它优先复用 PATH 中的 CLI，缺失时用 `uv tool install` 或独立 Python 虚拟环境安装 `tccli==3.1.232.1`。若 PATH 缺少用户工具目录，按安装提示加入。仅运行 `node scripts/setup.mjs` 可做离线检查。
+新开对话，告诉 Codex “检查腾讯云 CLI 版本和登录状态”。已有 `tccli` 和具名配置可以直接使用。若本机缺少 CLI，在安装目录下执行 `node scripts/setup.mjs --install`。它优先复用 PATH 中的 CLI，缺失时用 `uv tool install` 或独立 Python 虚拟环境安装 `tccli==3.1.233.1`。若 PATH 缺少用户工具目录，按安装提示加入。仅运行 `node scripts/setup.mjs` 可做离线检查。
 
 在自己的终端运行以下命令完成浏览器授权。多账号时把 `default` 替换成指定的配置名。
 

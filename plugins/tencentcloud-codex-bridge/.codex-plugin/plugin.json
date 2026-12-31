@@ -1,6 +1,6 @@
 {
   "name": "tencentcloud-codex-bridge",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "复用官方 TCCLI 和云 API Skill，检索腾讯云接口、按地域盘点资源、统计 CLS 日志，并预览和核对单台 CVM 改名。",
   "author": {
     "name": "WZY"
