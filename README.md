@@ -2,6 +2,10 @@
 
 在 Codex 中使用腾讯云官方 [TCCLI](https://cloud.tencent.com/document/product/440/34011) 和 [云 API Skill](https://cloud.tencent.com/document/product/1278/131433)。WZY 维护的非官方插件。常规 API 直接用 `tccli`。七个 MCP 工具处理接口发现、文档检索、登录检查、批量汇总和单台 CVM 的改名确认。
 
+## 0.1.6
+
+恢复官方云 API 技能的适配说明。工作台补充跨地域资源汇总和 CLS 统计的范围说明。
+
 ## 0.1.5
 
 安装脚本升级到 TCCLI 3.1.233.1。使用新版 CLI 解析器与模拟响应验证八类资源汇总、CLS 统计和 CVM 改名流程。
